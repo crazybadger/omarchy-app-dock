@@ -5,6 +5,14 @@ import Quickshell.Hyprland
 import QtQuick
 import QtQuick.Layouts
 import qs.Commons
+// Both forms, on purpose. Qt 6.12 (Omarchy 4.5/4.6+) added a QtQuick singleton
+// of its own called Color, so a bare `Color.*` is ambiguous and resolves by
+// import order -- it happens to still work here because qs.Commons is imported
+// last, but the marketplace's compatibility check rejects it outright and a
+// reshuffle of these lines would silently break every colour in the file.
+// Color is the ONLY collision: Style, Border and Util have no QtQuick namesake,
+// so they stay unqualified and only Color is written as Commons.Color.
+import qs.Commons as Commons
 import qs.Ui
 
 // A macOS-Dock-style strip along the bottom of the screen: one icon per open
@@ -284,9 +292,9 @@ Item {
 
   // ---------------------------------------------------------------- style
 
-  property color surfaceColor: Color.menu.background
+  property color surfaceColor: Commons.Color.menu.background
   readonly property int cornerRadius: Style.cornerRadius
-  property var borderSpec: Border.surfaceSpec("menu", "border", Color.menu.border, Math.max(1, Style.space(2)))
+  property var borderSpec: Border.surfaceSpec("menu", "border", Commons.Color.menu.border, Math.max(1, Style.space(2)))
 
   // Bigger than the ribbon's 16px per-workspace summary icons (this is one
   // icon per window, not a multi-icon-per-tile summary), but not full macOS
@@ -347,7 +355,7 @@ Item {
             Layout.preferredWidth: root.tileSize
             Layout.preferredHeight: root.tileSize
             radius: root.cornerRadius
-            color: hoverArea.containsMouse ? Color.menu.selectedBackground : "transparent"
+            color: hoverArea.containsMouse ? Commons.Color.menu.selectedBackground : "transparent"
 
             Behavior on color { ColorAnimation { duration: 100 } }
 
@@ -372,7 +380,7 @@ Item {
               width: Style.space(5)
               height: Style.space(5)
               radius: width / 2
-              color: Color.accent
+              color: Commons.Color.accent
               anchors.horizontalCenter: parent.horizontalCenter
               anchors.bottom: parent.bottom
               anchors.bottomMargin: Style.space(2)
